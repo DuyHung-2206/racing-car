@@ -1,0 +1,18 @@
+{
+  "name": "NextSpeed.Vehicle",
+  "rootNamespace": "NextSpeed.Vehicle",
+  "references": [
+    "NextSpeed.Core",
+    "NextSpeed.Input",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

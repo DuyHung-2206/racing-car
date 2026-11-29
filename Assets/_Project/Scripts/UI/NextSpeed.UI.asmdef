@@ -1,0 +1,21 @@
+{
+  "name": "NextSpeed.UI",
+  "rootNamespace": "NextSpeed.UI",
+  "references": [
+    "NextSpeed.Core",
+    "NextSpeed.Input",
+    "NextSpeed.Vehicle",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

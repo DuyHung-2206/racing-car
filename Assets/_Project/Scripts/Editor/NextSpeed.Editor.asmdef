@@ -1,0 +1,24 @@
+{
+  "name": "NextSpeed.Editor",
+  "rootNamespace": "NextSpeed.Editor",
+  "references": [
+    "NextSpeed.Core",
+    "NextSpeed.Input",
+    "NextSpeed.UI",
+    "NextSpeed.Vehicle",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
