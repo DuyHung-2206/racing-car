@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace NextSpeed.UI
 {
     /// <summary>
-    /// Controls Audio and Graphics settings UI and persists changes via GameSettings.
+    /// Controls Audio, Graphics, and Sensitivity settings UI and persists changes via GameSettings.
     /// </summary>
     public sealed class SettingsPanelController : MonoBehaviour
     {
@@ -24,6 +24,12 @@ namespace NextSpeed.UI
         [SerializeField] private TMP_Dropdown resolutionDropdown;
         [SerializeField] private Toggle fullscreenToggle;
         [SerializeField] private Toggle vSyncToggle;
+
+        [Header("Sensitivity & Controls")]
+        [SerializeField] private Slider cameraSensitivitySlider;
+        [SerializeField] private TMP_Text cameraSensitivityValueText;
+        [SerializeField] private Slider steeringSensitivitySlider;
+        [SerializeField] private TMP_Text steeringSensitivityValueText;
 
         [Header("Action Buttons")]
         [SerializeField] private Button applySaveButton;
@@ -62,6 +68,8 @@ namespace NextSpeed.UI
             if (masterVolumeSlider != null) masterVolumeSlider.onValueChanged.AddListener(HandleVolumeSliderChanged);
             if (musicVolumeSlider != null) musicVolumeSlider.onValueChanged.AddListener(HandleVolumeSliderChanged);
             if (sfxVolumeSlider != null) sfxVolumeSlider.onValueChanged.AddListener(HandleVolumeSliderChanged);
+            if (cameraSensitivitySlider != null) cameraSensitivitySlider.onValueChanged.AddListener(HandleSensitivitySliderChanged);
+            if (steeringSensitivitySlider != null) steeringSensitivitySlider.onValueChanged.AddListener(HandleSensitivitySliderChanged);
             if (applySaveButton != null) applySaveButton.onClick.AddListener(HandleApplyAndSaveClicked);
             if (resetButton != null) resetButton.onClick.AddListener(HandleResetClicked);
             if (closeButton != null) closeButton.onClick.AddListener(Close);
@@ -72,6 +80,8 @@ namespace NextSpeed.UI
             if (masterVolumeSlider != null) masterVolumeSlider.onValueChanged.RemoveListener(HandleVolumeSliderChanged);
             if (musicVolumeSlider != null) musicVolumeSlider.onValueChanged.RemoveListener(HandleVolumeSliderChanged);
             if (sfxVolumeSlider != null) sfxVolumeSlider.onValueChanged.RemoveListener(HandleVolumeSliderChanged);
+            if (cameraSensitivitySlider != null) cameraSensitivitySlider.onValueChanged.RemoveListener(HandleSensitivitySliderChanged);
+            if (steeringSensitivitySlider != null) steeringSensitivitySlider.onValueChanged.RemoveListener(HandleSensitivitySliderChanged);
             if (applySaveButton != null) applySaveButton.onClick.RemoveListener(HandleApplyAndSaveClicked);
             if (resetButton != null) resetButton.onClick.RemoveListener(HandleResetClicked);
             if (closeButton != null) closeButton.onClick.RemoveListener(Close);
@@ -111,10 +121,7 @@ namespace NextSpeed.UI
                     {
                         int w = systemResolutions[i].width;
                         int h = systemResolutions[i].height;
-                        if (w < 1280 || h < 720)
-                        {
-                            continue;
-                        }
+                        if (w < 1280 || h < 720) continue;
 
                         var candidate = new Vector2Int(w, h);
                         if (!_availableResolutions.Contains(candidate))
@@ -138,11 +145,7 @@ namespace NextSpeed.UI
         private void EnsureFallbackResolution(int width, int height, List<string> labels)
         {
             var res = new Vector2Int(width, height);
-            if (_availableResolutions.Contains(res))
-            {
-                return;
-            }
-
+            if (_availableResolutions.Contains(res)) return;
             _availableResolutions.Add(res);
             labels.Add($"{width} x {height}");
         }
@@ -160,6 +163,10 @@ namespace NextSpeed.UI
             if (sfxVolumeSlider != null) sfxVolumeSlider.value = data.sfxVolume;
             UpdateVolumeLabels(data.masterVolume, data.musicVolume, data.sfxVolume);
 
+            if (cameraSensitivitySlider != null) cameraSensitivitySlider.value = data.cameraSensitivity;
+            if (steeringSensitivitySlider != null) steeringSensitivitySlider.value = data.steeringSensitivity;
+            UpdateSensitivityLabels(data.cameraSensitivity, data.steeringSensitivity);
+
             if (qualityDropdown != null && qualityDropdown.options.Count > 0)
             {
                 qualityDropdown.value = Mathf.Clamp(data.qualityLevel, 0, qualityDropdown.options.Count - 1);
@@ -169,11 +176,7 @@ namespace NextSpeed.UI
             if (resolutionDropdown != null && _availableResolutions.Count > 0)
             {
                 int index = _availableResolutions.FindIndex(r => r.x == data.resolutionWidth && r.y == data.resolutionHeight);
-                if (index < 0)
-                {
-                    index = _availableResolutions.FindIndex(r => r.x == 1920 && r.y == 1080);
-                }
-
+                if (index < 0) index = _availableResolutions.FindIndex(r => r.x == 1920 && r.y == 1080);
                 resolutionDropdown.value = Mathf.Max(0, index);
                 resolutionDropdown.RefreshShownValue();
             }
@@ -186,17 +189,21 @@ namespace NextSpeed.UI
 
         private void HandleVolumeSliderChanged(float _)
         {
-            if (_isBindingUI)
-            {
-                return;
-            }
-
+            if (_isBindingUI) return;
             float master = masterVolumeSlider != null ? masterVolumeSlider.value : 0.85f;
             float music = musicVolumeSlider != null ? musicVolumeSlider.value : 0.70f;
             float sfx = sfxVolumeSlider != null ? sfxVolumeSlider.value : 0.90f;
 
             UpdateVolumeLabels(master, music, sfx);
             AudioManager.Instance?.ApplyVolumes(master, music, sfx);
+        }
+
+        private void HandleSensitivitySliderChanged(float _)
+        {
+            if (_isBindingUI) return;
+            float cam = cameraSensitivitySlider != null ? cameraSensitivitySlider.value : 1f;
+            float steer = steeringSensitivitySlider != null ? steeringSensitivitySlider.value : 1f;
+            UpdateSensitivityLabels(cam, steer);
         }
 
         private void HandleApplyAndSaveClicked()
@@ -212,11 +219,14 @@ namespace NextSpeed.UI
 
             bool fullscreen = fullscreenToggle == null || fullscreenToggle.isOn;
             bool vSync = vSyncToggle == null || vSyncToggle.isOn;
+            float camSens = cameraSensitivitySlider != null ? cameraSensitivitySlider.value : 1f;
+            float steerSens = steeringSensitivitySlider != null ? steeringSensitivitySlider.value : 1f;
 
             if (GameSettings.Instance != null)
             {
                 GameSettings.Instance.SetVolumes(master, music, sfx);
                 GameSettings.Instance.SetGraphics(qualityIndex, res.x, res.y, fullscreen, vSync);
+                GameSettings.Instance.SetSensitivity(camSens, steerSens);
                 GameSettings.Instance.Save();
             }
             else
@@ -240,6 +250,12 @@ namespace NextSpeed.UI
             if (masterVolumeValueText != null) masterVolumeValueText.SetText("{0}%", Mathf.RoundToInt(master * 100f));
             if (musicVolumeValueText != null) musicVolumeValueText.SetText("{0}%", Mathf.RoundToInt(music * 100f));
             if (sfxVolumeValueText != null) sfxVolumeValueText.SetText("{0}%", Mathf.RoundToInt(sfx * 100f));
+        }
+
+        private void UpdateSensitivityLabels(float cam, float steer)
+        {
+            if (cameraSensitivityValueText != null) cameraSensitivityValueText.SetText("{0:0.0}x", cam);
+            if (steeringSensitivityValueText != null) steeringSensitivityValueText.SetText("{0:0.0}x", steer);
         }
     }
 }

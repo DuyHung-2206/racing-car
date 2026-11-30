@@ -2,7 +2,7 @@
 
 > **Mã tài liệu**: `DEVELOPMENT_STATUS`  
 > **Cập nhật lần cuối**: 2026-11-29  
-> **Trạng thái tổng thể**: **`PLAN 01: COMPLETE`** | **`PLAN 02: COMPLETE`** | **`PLAN 03: IMPLEMENTED — Awaiting Unity Editor Verification`**
+> **Trạng thái tổng thể**: **`PLAN 01–02: COMPLETE`** | **`PLAN 03–15 Code, UI, Tests & Setup Tools: IMPLEMENTED — Pending Unity Editor Verification & Build`**
 
 ---
 
@@ -11,31 +11,32 @@
 | Giai đoạn | Tên PLAN | Trạng thái | Ghi chú |
 |---|---|---|---|
 | **PLAN 01** | Tổng quan và kiến trúc | **`COMPLETE`** | 18/18 tài liệu đạt chuẩn. |
-| **PLAN 02** | Khởi tạo Unity Project | **`COMPLETE`** | 5/5 DLL, 5/5 Scenes, TMP, InputActions, Windows64 build `NEXT SPEED.exe` thành công (`Errors=0`). |
-| **PLAN 03** | Vehicle Controller | **`IMPLEMENTED (Awaiting Verification)`** | Đã triển khai đủ code Phases 03.1–03.7, `VehicleDebugHUD`, PlayMode/EditMode tests và 8 tài liệu PLAN 03; chờ chạy `NEXT SPEED → PLAN 03 → Build Complete Vehicle & Test Track (All Phases)` và Test Runner trong Unity Editor. |
-| **PLAN 04** | Chase Camera | `NOT STARTED` | Chờ xác nhận nghiệm thu PLAN 03. |
-| **PLAN 05** | Nitro và Drift | `NOT STARTED` | Phụ thuộc PLAN 03. |
-| **PLAN 06** | Airborne System | `NOT STARTED` | Phụ thuộc PLAN 04, 05 (Gate 1: Prototype). |
-| **PLAN 07** | Track Design | `NOT STARTED` | Phụ thuộc PLAN 02. |
-| **PLAN 08** | AI Opponents | `NOT STARTED` | Phụ thuộc PLAN 06, 07. |
-| **PLAN 09** | Race Management | `NOT STARTED` | Phụ thuộc PLAN 07, 08. |
-| **PLAN 10** | UI/UX | `NOT STARTED` | Phụ thuộc PLAN 09 (Gate 2: Vertical Slice). |
-| **PLAN 11** | Garage | `NOT STARTED` | Phụ thuộc PLAN 10. |
-| **PLAN 12** | Progression | `NOT STARTED` | Phụ thuộc PLAN 11. |
-| **PLAN 13** | Audio và VFX | `NOT STARTED` | Phụ thuộc PLAN 10. |
-| **PLAN 14** | Optimization và Testing | `NOT STARTED` | Phụ thuộc PLAN 12, 13. |
-| **PLAN 15** | Build Windows | `NOT STARTED` | Phụ thuộc PLAN 14 (Gate 3: Full Game). |
+| **PLAN 02** | Khởi tạo Unity Project | **`COMPLETE`** | Core, Input, Scenes, `Plan02CoreTests` và Windows build thử nghiệm giai đoạn đầu (`0 Errors`). |
+| **PLAN 03** | Vehicle Controller | **`IMPLEMENTED — Pending Unity Editor Verification`** | Đã hoàn thiện và mở rộng `VehicleController`, `VehiclePhysics`, `VehicleVisuals`, `VehicleInputHandler`, `VehicleData` (4 xe Class C/B/A/S), `VehicleStats`. |
+| **PLAN 04** | Chase Camera | **`IMPLEMENTED — Pending Unity Editor Verification`** | `ChaseCameraController` dùng Cinemachine 3 (`CinemachineCamera`, `CinemachineFollow`, `CinemachineRotationComposer`, `CinemachineDeoccluder`, Dynamic FOV). |
+| **PLAN 05** | Nitro và Drift | **`IMPLEMENTED — Pending Unity Editor Verification`** | `NitroSystem` (Normal/Perfect/Shockwave + Aura/Immunity) và `DriftSystem` (`16°–42°` slip angle, anti-infinite `8.0s`, nạp `+14..20/s` Nitro). |
+| **PLAN 06** | Airborne System | **`IMPLEMENTED — Pending Unity Editor Verification`** | `AirborneSystem` (`RampJump`, `BarrelRoll` auto-level `0.25s`, `360 Spin`, `Clean`/`Hard`/`Wreck` landing) + Knockdown/Wreck/Respawn. |
+| **PLAN 07** | Track Design | **`IMPLEMENTED — Pending Unity Editor Verification`** | `TrackData`, `TrackWaypointPath`, `CheckpointTrigger`, `RampTrigger`, `TrackManager` + generator sinh 3 đường (`03_Race_City`, `04_Race_Coastal`, `05_Race_Mountain`). |
+| **PLAN 08** | AI Opponents | **`IMPLEMENTED — Pending Unity Editor Verification`** | `AIDifficultyConfig` (`Easy`, `Normal`, `Hard`) + `AIVehicleDriver` (`IVehicleInputSource`, tránh vật cản, kẹt hồi sinh, rubber-banding). |
+| **PLAN 09** | Race Management | **`IMPLEMENTED — Pending Unity Editor Verification`** | `RaceManager` (5 pha, 4 chế độ Quick Race / Career / Time Trial / Elimination) + `RaceParticipant` (checkpoint tuần tự chống đi tắt). |
+| **PLAN 10** | UI/UX | **`IMPLEMENTED — Pending Unity Editor Verification`** | `MainMenuController`, `RaceHUDController`, `RacePauseController`, `RaceResultsController`, `SettingsPanelController`, `LoadingOverlayController`, `VehicleDebugHUD`. |
+| **PLAN 11** | Garage | **`IMPLEMENTED — Pending Unity Editor Verification`** | `GarageManager`, `GarageOrbitCamera`, `GarageUIController` (xem/xoay 360°, chọn xe, mua xe, 6 màu sơn, nâng cấp 4 chỉ số cấp 1–5). |
+| **PLAN 12** | Progression & Save | **`IMPLEMENTED — Pending Unity Editor Verification`** | `SaveManager` (ghi nguyên tử `.tmp` → `.bak` → `nextspeed_save.json`), `PlayerSaveData`, `GameCatalog`, `CareerEventData` (6 events / 3 chapters), `ProgressionManager`. |
+| **PLAN 13** | Audio và VFX | **`IMPLEMENTED — Pending Unity Editor Verification`** | `ProceduralAudioBank`, `VehicleAudioController`, `RaceMusicController`, `VfxPool`, `VehicleVfxController` (Nitro 3 màu, Drift smoke, skidmarks). |
+| **PLAN 14** | Optimization & Testing | **`IMPLEMENTED — Pending Unity Editor Verification`** | Đã kiểm tra `19/19` `.asmdef` sạch vòng lặp (`Cycle detected: False`); đã viết `FullGameSystemsEditModeTests.cs` (6 test) & `FullGameIntegrationPlayModeTests.cs` (2 test), chờ chạy Test Runner. |
+| **PLAN 15** | Build Windows | **`READY TO BUILD — Pending Unity Editor Execution`** | Đã có `CompleteGameSetupTool.BuildAllAssetsAndScenes()` & `BuildWindows64Release()` (`Builds/Windows/NEXT SPEED.exe`); chưa build trên đĩa do Unity Editor (`PID 11604`) giữ `Temp/UnityLockfile`. |
 
 ---
 
-## 2. Chi Tiết Tiến Độ PLAN 03 (Vehicle Controller & Arcade Physics)
+## 2. Kết Quả Kiểm Chứng Đã Thực Hiện vs Chờ Unity Editor
 
-| Phase | Tên Phase | Trạng thái | Ghi chú |
-|---|---|---|---|
-| **03.1** | Vehicle Foundation | **PASS** | `VehicleData.cs`, `VehicleStats.cs`, `VehicleController.cs`, `DefaultVehicleData.asset`, `PlayerVehicle.prefab`, `FixedTimestep = 0.010s`. |
-| **03.2** | Vehicle Physics | `IMPLEMENTED — Pending Test` | `WheelGroundCheck.cs`, `VehiclePhysics.cs` (4-wheel Raycast Suspension, Anti-Roll, Upright stabilization, Lateral Grip). |
-| **03.3** | Acceleration & Braking | `IMPLEMENTED — Pending Test` | Tăng tốc Arcade, giới hạn `240 km/h`, phanh ưu tiên `28 m/s²`, lùi `55 km/h`, coasting. |
-| **03.4** | Steering & Handling | `IMPLEMENTED — Pending Test` | Đánh lái theo tốc độ (`32° → 11°`), yaw damping, ổn định ngang. |
-| **03.5** | Wheel & Vehicle Visuals | `IMPLEMENTED — Pending Test` | `VehicleVisuals.cs` (quay bánh, bẻ lái bánh trước, đồng bộ độ nén phuộc, body roll/pitch, đèn phanh). |
-| **03.6** | Test Track | `GENERATOR READY — Pending Run` | `Plan03Phase01SetupTool.BuildCompleteVehicleAndTestTrack()` tạo vòng thử đầy đủ & `VehicleDebugHUD` (`F3`). |
-| **03.7** | Integration & Testing | `TESTS READY — Pending Run` | `Plan03FoundationTests.cs` (EditMode) & `Plan03VehiclePlayModeTests.cs` (PlayMode). |
+- **Đã xác minh trên đĩa (`DONE AND VERIFIED`)**:
+  - `19/19` file `.asmdef` hợp lệ JSON, `0` thiếu phụ thuộc nội bộ, `Cycle detected: False`.
+  - `61` file `.cs` dưới `Assets/_Project/Scripts` và `5` file `.cs` dưới `Assets/_Project/Tests`, không rò rỉ `UnityEditor` trong runtime code.
+- **Chờ thao tác trong Unity Editor đang mở (`PENDING`)**:
+  1. Đợi Unity Editor biên dịch xong 19 assembly mới (`0 Errors`).
+  2. Chạy `NEXT SPEED → FULL GAME → 1. Build All Assets, Cars, Tracks & Scenes`.
+  3. Chạy Unity Test Runner (`EditMode` & `PlayMode` — bao gồm `Plan02CoreTests`, `Plan03FoundationTests`, `FullGameSystemsEditModeTests`, `Plan03VehiclePlayModeTests`, `FullGameIntegrationPlayModeTests`).
+  4. Chạy `NEXT SPEED → FULL GAME → 2. Build Windows 64-bit Release (Builds/Windows/NEXT SPEED.exe)`.
+
+Chi tiết xem tại [FULL_GAME_TEST_REPORT.md](file:///d:/Games/game-unity/Racing-Car/Documentation/FULL_GAME_TEST_REPORT.md) và [WINDOWS_BUILD_REPORT.md](file:///d:/Games/game-unity/Racing-Car/Documentation/WINDOWS_BUILD_REPORT.md).

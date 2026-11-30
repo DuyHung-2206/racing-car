@@ -1,0 +1,19 @@
+{
+  "name": "NextSpeed.Progression",
+  "rootNamespace": "NextSpeed.Progression",
+  "references": [
+    "NextSpeed.Core",
+    "NextSpeed.Save",
+    "NextSpeed.Vehicle",
+    "NextSpeed.Track"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

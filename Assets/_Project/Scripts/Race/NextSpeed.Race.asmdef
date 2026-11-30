@@ -1,0 +1,26 @@
+{
+  "name": "NextSpeed.Race",
+  "rootNamespace": "NextSpeed.Race",
+  "references": [
+    "NextSpeed.Core",
+    "NextSpeed.Track",
+    "NextSpeed.Vehicle",
+    "NextSpeed.Nitro",
+    "NextSpeed.Drift",
+    "NextSpeed.Airborne",
+    "NextSpeed.AI",
+    "NextSpeed.Camera",
+    "NextSpeed.Progression",
+    "NextSpeed.Audio",
+    "NextSpeed.VFX"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

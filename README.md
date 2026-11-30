@@ -47,48 +47,55 @@ Các package chính được khai báo trong `Packages/manifest.json`:
 
 ---
 
-## 5. Cách chạy (Run in Unity Editor)
+## 5. Nội Dung Game & Cách Chạy (Run in Unity Editor)
 
-1. Nếu chưa chạy công cụ khởi tạo Scene của PLAN 02, mở menu trên thanh công cụ Unity:
-   - **`NEXT SPEED → PLAN 02 → 1. Run Full Setup (Settings + TMP + 5 Scenes)`**
-   (Thao tác này cấu hình PlayerSettings, Tags/Layers, import TMP Essential Resources nếu thiếu, tạo 5 scene chuẩn và đăng ký thứ tự Build Settings).
-2. Mở scene **`Assets/_Project/Scenes/00_Bootstrap.unity`**.
-3. Nhấn **Play** — `GameBootstrapper` sẽ khởi tạo các Core Systems một lần duy nhất (`DontDestroyOnLoad`) và tự động chuyển sang `01_MainMenu.unity`.
+### Nội dung Full Game đã triển khai mã nguồn
+- **4 mẫu xe (Class C / B / A / S)**: `NS-01 Apex GT` (`240 km/h`, miễn phí), `NS-02 Viper RS` (`275 km/h`, `2,500 CR`), `NS-03 Phantom X` (`310 km/h`, `6,000 CR`), `NS-04 Hyperion S` (`345 km/h`, `12,000 CR`) — hỗ trợ **6 màu sơn** và **nâng cấp 4 chỉ số tối đa Level 5**.
+- **3 đường đua khép kín**: **Neo Harbor City** (`03_Race_City`), **Azure Coast Highway** (`04_Race_Coastal`), **Apex Ridge Pass** (`05_Race_Mountain`).
+- **4 chế độ chơi**: **Quick Race** (AI Easy/Normal/Hard), **Career Mode** (6 sự kiện qua 3 Chapter), **Time Trial** (solo phá kỷ lục), **Elimination** (loại xe cuối mỗi chặng).
+- **Hệ thống Arcade Racing**: Nitro 3 tầng (Normal / Perfect / Shockwave), Drift Arcade (`16°–42°` slip angle, anti-infinite `8.0s`), Airborne Stunts (Ramp Jump, Barrel Roll, 360 Spin, Clean/Hard/Wreck landing), Knockdown/Wreck/Respawn, Audio tổng hợp PCM & Pooled VFX, JSON Save/Load có sao lưu `.bak`.
 
-### Thử nghiệm Vehicle Controller (PLAN 03)
-1. Chọn menu **`NEXT SPEED → PLAN 03 → Build Complete Vehicle & Test Track (All Phases)`**.
-2. Mở **`Assets/_Project/Scenes/99_Test_Vehicle.unity`** và nhấn **Play** (`▶`).
-3. Nhấn **`F3`** (hoặc nút trên góc trên trái) để bật/tắt bảng `VehicleDebugHUD`.
+### Cách khởi tạo toàn bộ Scene/Asset & chạy thử trong Unity Editor
+1. Mở project bằng Unity `6000.6.5f1` và đợi Unity biên dịch sạch 19 `.asmdef`.
+2. Trên thanh menu Unity, chạy:
+   - **`NEXT SPEED → FULL GAME → 1. Build All Assets, Cars, Tracks & Scenes`**
+   (Sinh 4 `VehicleData`, 3 `AIDifficultyConfig`, 3 `TrackData`, 6 `CareerEventData`, `GameCatalog.asset`, nâng cấp `PlayerVehicle.prefab`, tạo đủ `00_Bootstrap`, `01_MainMenu`, `02_Garage`, `03_Race_City`, `04_Race_Coastal`, `05_Race_Mountain`, `99_Test_Vehicle` và cấu hình Build Settings.)
+3. Mở **`Assets/_Project/Scenes/00_Bootstrap.unity`** và nhấn **Play** (`▶`) để chơi từ **Main Menu → Garage / Career / Quick Race / Time Trial / Elimination → Race HUD → Results**.
+4. *(Tùy chọn)* Mở **`Window → General → Test Runner`** để chạy toàn bộ **EditMode** và **PlayMode** tests.
 
 ### Điều khiển mặc định (Action Map `Player`)
 - `W` / `Arrow Up`: Tăng tốc (`Accelerate`)
-- `S` / `Arrow Down`: Phanh & Lùi (`Brake`)
+- `S` / `Arrow Down`: Phanh & Lùi (`Brake`) / Hủy Nitro đang chạy
 - `A` / `D` hoặc `Arrow Left` / `Arrow Right`: Đánh lái (`Steering`)
-- `Space`: `Drift` *(triển khai ở PLAN 05)*
-- `Left Shift`: `Nitro` *(triển khai ở PLAN 05)*
-- `Esc`: `Pause`
+- Giữ `Space` + Lái: **Drift** (`>= 80 km/h`, nạp Nitro)
+- Nhấn đúp `Space` (`<= 0.30s`): **360 Spin**
+- `Left Shift`: **Nitro** (Normal `>= 15%`; bấm lại trong vùng xanh để kích hoạt **Perfect Nitro**; nhấn đúp `<= 0.35s` ở `100%` để kích hoạt **Shockwave**)
+- `Esc`: **Pause** / Settings / Restart / Quit
+- `F3`: Bật/tắt `VehicleDebugHUD`
 
 ---
 
-## 6. Cách Build Windows (64-bit)
+## 6. Cách Build Windows (64-bit Release)
 
-### Cách 1 — Dùng Menu công cụ có sẵn (Khuyên dùng)
-1. Trong Unity Editor, chọn **`NEXT SPEED → PLAN 02 → 2. Build Windows 64-bit`**.
-2. File thực thi được xuất ra tại: `Builds/Windows64/NEXT SPEED.exe`.
+### Cách 1 — Dùng Menu Full Game (Khuyên dùng)
+1. Trong Unity Editor, đảm bảo đã chạy bước `1. Build All Assets, Cars, Tracks & Scenes`.
+2. Chọn **`NEXT SPEED → FULL GAME → 2. Build Windows 64-bit Release (Builds/Windows/NEXT SPEED.exe)`**.
+3. File thực thi phát hành sẽ được xuất ra tại: **`Builds/Windows/NEXT SPEED.exe`**.
 
 ### Cách 2 — Dùng Unity Build Profiles
 1. Mở **`File → Build Profiles`** (hoặc `Ctrl+Shift+B`).
 2. Chọn nền tảng **Windows** (Architecture: **x86_64**).
-3. Đảm bảo danh sách Scene theo đúng thứ tự:
+3. Đảm bảo danh sách 6 scene phát hành theo thứ tự:
    - `0`: `Assets/_Project/Scenes/00_Bootstrap.unity`
    - `1`: `Assets/_Project/Scenes/01_MainMenu.unity`
    - `2`: `Assets/_Project/Scenes/02_Garage.unity`
    - `3`: `Assets/_Project/Scenes/03_Race_City.unity`
-   - `4`: `Assets/_Project/Scenes/99_Test_Vehicle.unity`
-4. Nhấn **Build** và chọn thư mục `Builds/Windows64/`.
+   - `4`: `Assets/_Project/Scenes/04_Race_Coastal.unity`
+   - `5`: `Assets/_Project/Scenes/05_Race_Mountain.unity`
+4. Nhấn **Build** và chọn xuất tới `Builds/Windows/NEXT SPEED.exe`.
 
 ---
 
 ## 7. Tài liệu kỹ thuật
 
-Toàn bộ tài liệu kiến trúc, đặc tả gameplay, quy chuẩn và báo cáo kiểm thử nằm trong thư mục `Documentation/`.
+Toàn bộ tài liệu kiến trúc, đặc tả gameplay, hướng dẫn Full Game (`FULL_GAME_ARCHITECTURE_AND_GUIDE.md`), báo cáo kiểm thử (`FULL_GAME_TEST_REPORT.md`) và báo cáo build (`WINDOWS_BUILD_REPORT.md`) nằm trong thư mục `Documentation/`.

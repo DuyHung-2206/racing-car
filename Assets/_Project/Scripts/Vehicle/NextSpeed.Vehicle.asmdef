@@ -4,6 +4,9 @@
   "references": [
     "NextSpeed.Core",
     "NextSpeed.Input",
+    "NextSpeed.Nitro",
+    "NextSpeed.Drift",
+    "NextSpeed.Airborne",
     "Unity.InputSystem"
   ],
   "includePlatforms": [],

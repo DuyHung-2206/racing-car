@@ -1,0 +1,23 @@
+{
+  "name": "NextSpeed.Camera",
+  "rootNamespace": "NextSpeed.Camera",
+  "references": [
+    "NextSpeed.Core",
+    "NextSpeed.Vehicle",
+    "NextSpeed.Nitro",
+    "NextSpeed.Drift",
+    "NextSpeed.Airborne",
+    "Unity.Cinemachine",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

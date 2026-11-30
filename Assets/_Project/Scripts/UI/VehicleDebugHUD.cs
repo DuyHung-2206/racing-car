@@ -35,7 +35,7 @@ namespace NextSpeed.UI
         {
             if (vehicleController == null)
             {
-                vehicleController = FindFirstObjectByType<VehicleController>();
+                vehicleController = FindAnyObjectByType<VehicleController>();
             }
 
             ApplyVisibility();

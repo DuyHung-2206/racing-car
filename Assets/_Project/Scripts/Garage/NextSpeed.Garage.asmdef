@@ -1,0 +1,19 @@
+{
+  "name": "NextSpeed.Garage",
+  "rootNamespace": "NextSpeed.Garage",
+  "references": [
+    "NextSpeed.Core",
+    "NextSpeed.Vehicle",
+    "NextSpeed.Progression",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

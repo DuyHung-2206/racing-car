@@ -4,7 +4,7 @@ namespace NextSpeed.Vehicle.Data
 {
     /// <summary>
     /// Runtime vehicle statistics derived from a read-only VehicleData asset.
-    /// Provides clean multiplier hooks for future upgrades or temporary boosts without mutating the asset.
+    /// Applies Garage upgrade levels and temporary Nitro/Surface modifiers without mutating assets.
     /// </summary>
     public sealed class VehicleStats
     {
@@ -13,7 +13,13 @@ namespace NextSpeed.Vehicle.Data
 
         private readonly VehicleData _source;
 
-        // Extensibility hooks for future PLANs (kept at 1f in PLAN 03).
+        // Upgrade multipliers from Progression/Garage (1.0 at level 0)
+        public float UpgradeSpeedMultiplier { get; private set; } = 1f;
+        public float UpgradeAccelMultiplier { get; private set; } = 1f;
+        public float UpgradeHandlingMultiplier { get; private set; } = 1f;
+        public float UpgradeNitroMultiplier { get; private set; } = 1f;
+
+        // Dynamic runtime multipliers (Nitro, Surface, Stunt)
         public float SpeedMultiplier { get; set; } = 1f;
         public float AccelerationMultiplier { get; set; } = 1f;
         public float HandlingMultiplier { get; set; } = 1f;
@@ -26,23 +32,33 @@ namespace NextSpeed.Vehicle.Data
 
         public bool HasValidSource => _source != null;
 
-        public float BaseMaxSpeedKmh => _source != null ? _source.MaxSpeedKmh : 240f;
+        public void ApplyUpgradeLevels(int topSpeedLevel, int accelLevel, int handlingLevel, int nitroLevel)
+        {
+            UpgradeSpeedMultiplier = 1f + Mathf.Clamp(topSpeedLevel, 0, 5) * 0.045f;
+            UpgradeAccelMultiplier = 1f + Mathf.Clamp(accelLevel, 0, 5) * 0.06f;
+            UpgradeHandlingMultiplier = 1f + Mathf.Clamp(handlingLevel, 0, 5) * 0.05f;
+            UpgradeNitroMultiplier = 1f + Mathf.Clamp(nitroLevel, 0, 5) * 0.07f;
+        }
+
+        public float BaseMaxSpeedKmh => (_source != null ? _source.MaxSpeedKmh : 240f) * UpgradeSpeedMultiplier;
         public float MaxSpeedMs => BaseMaxSpeedKmh * KmhToMs * Mathf.Max(0.1f, SpeedMultiplier);
         public float MaxSpeedKmh => MaxSpeedMs * MsToKmh;
 
-        public float Acceleration => (_source != null ? _source.Acceleration : 22f) * Mathf.Max(0.1f, AccelerationMultiplier);
+        public float Acceleration => (_source != null ? _source.Acceleration : 22f) * UpgradeAccelMultiplier * Mathf.Max(0.1f, AccelerationMultiplier);
         public float Braking => _source != null ? _source.Braking : 28f;
         public float ReverseSpeedMs => (_source != null ? _source.ReverseSpeedKmh : 55f) * KmhToMs;
         public float ReverseSpeedKmh => _source != null ? _source.ReverseSpeedKmh : 55f;
         public float Deceleration => _source != null ? _source.Deceleration : 8f;
         public float ThrottleResponse => _source != null ? _source.ThrottleResponse : 8f;
 
-        public float Handling => (_source != null ? _source.Handling : 1f) * Mathf.Max(0.1f, HandlingMultiplier);
+        public float Handling => (_source != null ? _source.Handling : 1f) * UpgradeHandlingMultiplier * Mathf.Max(0.1f, HandlingMultiplier);
         public float SteeringSensitivity => _source != null ? _source.SteeringSensitivity : 6.5f;
         public float MaxSteeringAngle => _source != null ? _source.MaxSteeringAngle : 32f;
         public float HighSpeedSteeringAngle => _source != null ? _source.HighSpeedSteeringAngle : 11f;
         public float Grip => (_source != null ? _source.Grip : 1f) * Mathf.Max(0.1f, GripMultiplier);
         public float LateralStability => _source != null ? _source.LateralStability : 12f;
+        public float DriftRating => _source != null ? _source.DriftRating : 1f;
+        public float NitroEfficiency => (_source != null ? _source.NitroEfficiency : 1f) * UpgradeNitroMultiplier;
 
         public float Mass => _source != null ? _source.Mass : 1350f;
         public float LinearDamping => _source != null ? _source.LinearDamping : 0.08f;

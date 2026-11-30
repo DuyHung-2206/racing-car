@@ -37,7 +37,7 @@ namespace NextSpeed.Editor
         private const string MaterialsFolder = "Assets/_Project/Materials";
         private const string InputActionsPath = "Assets/_Project/Settings/Input/NextSpeed_InputActions.inputactions";
         private const string TestScenePath = "Assets/_Project/Scenes/" + SceneNames.TestVehicle + ".unity";
-        private const string WallPhysMatPath = MaterialsFolder + "/PMAT_Wall_Frictionless.physicsMaterial";
+        private const string WallPhysMatPath = MaterialsFolder + "/PMAT_Wall_Frictionless.asset";
 
         private static readonly Color ObsidianNavy = HexColor("#0A0E17", 0.90f);
         private static readonly Color CarbonSlate = HexColor("#161E2E", 0.96f);

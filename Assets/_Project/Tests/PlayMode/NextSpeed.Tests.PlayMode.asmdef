@@ -5,6 +5,12 @@
     "NextSpeed.Core",
     "NextSpeed.Input",
     "NextSpeed.Vehicle",
+    "NextSpeed.Nitro",
+    "NextSpeed.Drift",
+    "NextSpeed.Airborne",
+    "NextSpeed.Track",
+    "NextSpeed.AI",
+    "NextSpeed.Race",
     "Unity.InputSystem",
     "UnityEngine.TestRunner"
   ],

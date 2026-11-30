@@ -18,6 +18,12 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/03_Race_City.unity
     guid: 598967f82f87a5b49b3dde407a5461a1
   - enabled: 1
+    path: Assets/_Project/Scenes/04_Race_Coastal.unity
+    guid: f9e7d6a16da27b94aa01cd4a504cdf42
+  - enabled: 1
+    path: Assets/_Project/Scenes/05_Race_Mountain.unity
+    guid: 23f380a058602b345a50a480f7f190db
+  - enabled: 0
     path: Assets/_Project/Scenes/99_Test_Vehicle.unity
     guid: 8499162121c7d9b4295fbbdeb7d40069
   m_configObjects:

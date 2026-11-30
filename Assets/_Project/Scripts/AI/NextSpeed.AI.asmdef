@@ -1,0 +1,19 @@
+{
+  "name": "NextSpeed.AI",
+  "rootNamespace": "NextSpeed.AI",
+  "references": [
+    "NextSpeed.Core",
+    "NextSpeed.Track",
+    "NextSpeed.Vehicle",
+    "NextSpeed.Nitro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

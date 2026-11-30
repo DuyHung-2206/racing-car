@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e0dc76fb7c5c2d42bb6b154e2faa0c2, type: 3}
+  m_Name: Career_05
+  m_EditorClassIdentifier: NextSpeed.Progression::NextSpeed.Progression.CareerEventData
+  eventId: career_05
+  chapter: 3
+  eventTitle: Alpine Ridge Duel
+  mode: 0
+  track: {fileID: 11400000, guid: 5a519fc6f0162a54fb55a41c14afa3fb, type: 2}
+  requiredClass: 2
+  requiredPreviousEventId: career_04
+  difficulty: 2
+  lapCount: 2
+  aiCount: 4
+  targetRank: 2
+  rewardCredits: 2800
+  rewardExp: 650

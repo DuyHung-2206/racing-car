@@ -4,7 +4,15 @@
   "references": [
     "NextSpeed.Core",
     "NextSpeed.Input",
+    "NextSpeed.Save",
     "NextSpeed.Vehicle",
+    "NextSpeed.Nitro",
+    "NextSpeed.Drift",
+    "NextSpeed.Airborne",
+    "NextSpeed.Track",
+    "NextSpeed.Progression",
+    "NextSpeed.Race",
+    "NextSpeed.Garage",
     "Unity.TextMeshPro",
     "UnityEngine.UI",
     "Unity.InputSystem"

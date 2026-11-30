@@ -15,6 +15,8 @@ namespace NextSpeed.Core
         public int resolutionHeight;
         public bool fullscreen;
         public bool vSyncEnabled;
+        public float cameraSensitivity;
+        public float steeringSensitivity;
 
         public static GameSettingsData CreateDefault(int defaultQualityLevel)
         {
@@ -27,7 +29,9 @@ namespace NextSpeed.Core
                 resolutionWidth = 1920,
                 resolutionHeight = 1080,
                 fullscreen = true,
-                vSyncEnabled = true
+                vSyncEnabled = true,
+                cameraSensitivity = 1.0f,
+                steeringSensitivity = 1.0f
             };
         }
     }
@@ -171,6 +175,13 @@ namespace NextSpeed.Core
             NotifyChanged();
         }
 
+        public void SetSensitivity(float cameraSens, float steeringSens)
+        {
+            _current.cameraSensitivity = Mathf.Clamp(cameraSens, 0.5f, 2.0f);
+            _current.steeringSensitivity = Mathf.Clamp(steeringSens, 0.5f, 2.0f);
+            NotifyChanged();
+        }
+
         public void ResetToDefaults()
         {
             _current = Sanitize(GameSettingsData.CreateDefault(QualitySettings.GetQualityLevel()), QualitySettings.GetQualityLevel());
@@ -217,6 +228,8 @@ namespace NextSpeed.Core
             data.qualityLevel = ClampQualityIndex(data.qualityLevel < 0 ? fallbackQuality : data.qualityLevel);
             data.resolutionWidth = data.resolutionWidth >= 640 ? data.resolutionWidth : 1920;
             data.resolutionHeight = data.resolutionHeight >= 480 ? data.resolutionHeight : 1080;
+            data.cameraSensitivity = data.cameraSensitivity <= 0.01f ? 1.0f : Mathf.Clamp(data.cameraSensitivity, 0.5f, 2.0f);
+            data.steeringSensitivity = data.steeringSensitivity <= 0.01f ? 1.0f : Mathf.Clamp(data.steeringSensitivity, 0.5f, 2.0f);
             return data;
         }
 

@@ -4,11 +4,26 @@
   "references": [
     "NextSpeed.Core",
     "NextSpeed.Input",
-    "NextSpeed.UI",
+    "NextSpeed.Save",
+    "NextSpeed.Nitro",
+    "NextSpeed.Drift",
+    "NextSpeed.Airborne",
     "NextSpeed.Vehicle",
+    "NextSpeed.Camera",
+    "NextSpeed.Audio",
+    "NextSpeed.VFX",
+    "NextSpeed.Track",
+    "NextSpeed.AI",
+    "NextSpeed.Progression",
+    "NextSpeed.Race",
+    "NextSpeed.Garage",
+    "NextSpeed.UI",
+    "Unity.Cinemachine",
     "Unity.InputSystem",
     "Unity.TextMeshPro",
-    "UnityEngine.UI"
+    "UnityEngine.UI",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
   ],
   "includePlatforms": [
     "Editor"
